@@ -34,6 +34,7 @@ WSGI_APPLICATION = "derez_api.main.app"
 APPEND_SLASH = False
 INSTALLED_APPS: list[str] = []
 MIDDLEWARE = [
+    "derez_api.api.cors.CorsMiddleware",
     "derez_api.api.rate_limit.AiRateLimitMiddleware",
     "derez_api.api.errors.ErrorEnvelopeMiddleware",
 ]
