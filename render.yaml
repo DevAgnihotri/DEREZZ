@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: derez-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install .
+    startCommand: gunicorn derez_api.main:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300
+    healthCheckPath: /health
+    envVars:
+      - key: API_ENV
+        value: production
+      - key: DJANGO_SETTINGS_MODULE
+        value: derez_api.django_settings
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+
+  - type: web
+    name: derez-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false

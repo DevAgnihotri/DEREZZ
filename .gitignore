@@ -1,0 +1,46 @@
+# --- Secrets and local environment -------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Founder data
+local-data/
+uploads/
+
+# --- Node / Vite / Playwright -------------------------------------------------
+node_modules/
+dist/
+dist-e2e*/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+npm-debug.log*
+.vercel/
+
+# --- Python ------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Editors and OS ----------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# --- Claude Code local settings ---------------------------------------------
+.claude/settings.local.json

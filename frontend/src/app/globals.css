@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens: a dark, monochrome theme (ADR-037). White on black, greys for
+ * hierarchy, and colour only where it carries meaning: DO / DEFER / DROP (green, yellow,
+ * red) and form errors. The token names are the old light theme's, kept so every page
+ * changed at once; their values are now the dark ones.
+ */
+@theme {
+  /* Surfaces, darkest to lightest. */
+  --color-paper: #000000;
+  --color-paper-2: #0a0a0a;
+  --color-surface: #0b0b0b;
+  --color-raised: #161616;
+
+  /* Text and lines. */
+  --color-ink: #ededed;
+  --color-ink-soft: #b4b4b4;
+  --color-muted: #8f8f8f;
+  --color-line: #242424;
+
+  --color-do: #4ade80;
+  --color-do-soft: #0e2618;
+  --color-defer: #facc15;
+  --color-defer-soft: #2a230a;
+  --color-drop: #f87171;
+  --color-drop-soft: #2c1111;
+  --color-drop-bright: #ef4444;
+
+  /* Form errors. Deliberately not the DROP red: verdict colours carry meaning. */
+  --color-error: #fb7185;
+  --color-error-soft: #2b1019;
+
+  /* The same roles under the prototype's names. */
+  --color-cloud: #000000;
+  --color-shell: #0f0f0f;
+  --color-charcoal: #ededed;
+  --color-slate: #b4b4b4;
+  --color-quiet: #8f8f8f;
+  --color-rule: #242424;
+  /* The accent is white: primary buttons are white with black text. */
+  --color-electric: #ffffff;
+  --color-electric-deep: #d4d4d4;
+  --color-electric-ink: #e5e5e5;
+  --color-electric-soft: #1a1a1a;
+  --color-lavender: #9a9a9a;
+  --color-lavender-soft: #171717;
+  --color-sun: #facc15;
+  --color-sun-soft: #2a230a;
+  --color-go: #4ade80;
+  --color-go-soft: #0e2618;
+  --color-cut: #f87171;
+  --color-cut-soft: #2c1111;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-orbit: orbit 22s linear infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+:root {
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: Geist, Inter, ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+  background: #000;
+  /* Only the page content takes part in view transitions; the dot scene keeps running. */
+  view-transition-name: none;
+}
+
+/*
+ * Page transitions: the old page fades down and out, the new one rises in, slightly
+ * blurred at first. Runs through React's <ViewTransition> on every navigation.
+ */
+::view-transition-old(.page) {
+  animation: page-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page) {
+  animation: page-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.995);
+    filter: blur(4px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.page),
+  ::view-transition-new(.page) {
+    animation: none;
+  }
+}
+
+body {
+  font-optical-sizing: auto;
+  /* Inter's straight-sided digits and disambiguated capital I read cleaner in figures. */
+  font-feature-settings: "cv05", "ss03";
+  text-rendering: optimizeLegibility;
+}
+
+/* "Mono" labels share the body face; only the figures keep a fixed width. */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* In the base layer, so a field's own focus style (a green ring) can replace it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Focus moves to the first invalid field after a failed submit; keep it clear of the
+   sticky intake header (4rem) instead of scrolling it underneath. */
+input,
+textarea {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* The prototype's CSS motion stops; Motion components follow MotionConfig. */
+  .demo-root *,
+  .demo-root *::before,
+  .demo-root *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* The prototype is dark from edge to edge, including overscroll. */
+html:has(.demo-root) {
+  background: var(--color-cloud);
+}
+
+.demo-root :focus-visible {
+  outline-color: #fff;
+}
+
+.demo-root ::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/*
+ * Every heading uses the heading face, so pages read as one family. In the base layer,
+ * so a utility class on a heading still wins.
+ */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+}
+
+/*
+ * Emphasis in capitals: page kickers and step labels (`kicker`), and buttons and badges
+ * (`caps`). Everything else stays in sentence case, so capitals keep their weight.
+ */
+@utility kicker {
+  font-size: 0.72rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* Buttons and badges: sentence case, medium weight. The theme is quiet; emphasis comes
+   from the white fill, not from capitals. */
+@utility caps {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
