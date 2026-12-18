@@ -1,6 +1,7 @@
 import Link from "@/components/router-link";
 import type { ReactNode } from "react";
 
+import { BackendStatus } from "@/components/brand/backend-status";
 import { Mark } from "@/components/brand/mark";
 import { Wordmark } from "@/components/demo/frame";
 
@@ -19,7 +20,10 @@ export function SiteBar({ children, nav }: { children?: ReactNode; nav?: ReactNo
           </span>
         </Link>
         {nav}
-        <div className="flex shrink-0 items-center gap-2">{children}</div>
+        <div className="flex shrink-0 items-center gap-2">
+          <BackendStatus />
+          {children}
+        </div>
       </div>
     </header>
   );
